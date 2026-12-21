@@ -23,6 +23,10 @@
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  #floaters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .fl{position:absolute;left:0;top:0;opacity:.72;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4));will-change:transform}
+  .prop{animation:prop .18s linear infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes prop{50%{transform:scaleY(.25)}}
   #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,transparent,var(--gold));z-index:5;box-shadow:0 0 8px var(--gold)}
   main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 22px}
   h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08}
@@ -140,6 +144,53 @@
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="floaters" aria-hidden="true">
+  <!-- Renard -->
+  <svg class="fl" data-size="92" viewBox="0 0 100 100">
+    <path d="M38 66 C12 74 4 52 14 40 C20 54 30 58 44 60 Z" fill="#e0773a"/>
+    <path d="M14 40 C10 47 11 54 16 58 C18 52 18 46 14 40 Z" fill="#fff4e6"/>
+    <ellipse cx="54" cy="64" rx="21" ry="15" fill="#e0773a"/>
+    <ellipse cx="61" cy="67" rx="9" ry="10" fill="#fff4e6"/>
+    <rect x="42" y="74" width="6" height="12" rx="3" fill="#7a3b1c"/><rect x="58" y="75" width="6" height="12" rx="3" fill="#7a3b1c"/>
+    <path d="M58 36 L61 16 L71 31 Z" fill="#e0773a"/><path d="M61 22 L63 30 L67 29 Z" fill="#7a3b1c"/>
+    <path d="M73 30 L85 15 L84 35 Z" fill="#e0773a"/><path d="M82 21 L78 31 L83 31 Z" fill="#7a3b1c"/>
+    <circle cx="70" cy="42" r="13" fill="#e8843f"/>
+    <path d="M76 40 L96 47 L78 53 Z" fill="#fff4e6"/><circle cx="95.5" cy="47" r="2.4" fill="#2a1d18"/>
+    <path d="M66 39 q3 -3 6 0" stroke="#2a1d18" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>
+  <!-- Mouton -->
+  <svg class="fl" data-size="78" viewBox="0 0 100 100">
+    <rect x="34" y="66" width="6" height="16" rx="3" fill="#4a4458"/><rect x="58" y="66" width="6" height="16" rx="3" fill="#4a4458"/>
+    <g fill="#f7f2ea">
+      <circle cx="35" cy="52" r="13"/><circle cx="50" cy="44" r="14"/><circle cx="64" cy="52" r="13"/>
+      <circle cx="42" cy="62" r="12"/><circle cx="58" cy="63" r="12"/><circle cx="30" cy="62" r="9"/><circle cx="68" cy="62" r="9"/>
+    </g>
+    <ellipse cx="80" cy="46" rx="10" ry="12" fill="#5a5268"/>
+    <ellipse cx="72" cy="40" rx="6" ry="3" fill="#5a5268" transform="rotate(-25 72 40)"/>
+    <circle cx="76" cy="36" r="6" fill="#f7f2ea"/><circle cx="83" cy="35" r="5" fill="#f7f2ea"/>
+    <circle cx="83" cy="46" r="1.8" fill="#fff"/>
+  </svg>
+  <!-- Avion de l'aviateur -->
+  <svg class="fl" data-size="104" viewBox="0 0 100 100">
+    <rect x="34" y="30" width="38" height="6" rx="3" fill="#c9d3e8"/>
+    <rect x="34" y="58" width="38" height="6" rx="3" fill="#aeb9d3"/>
+    <line x1="40" y1="36" x2="40" y2="58" stroke="#8a93ab" stroke-width="2"/><line x1="66" y1="36" x2="66" y2="58" stroke="#8a93ab" stroke-width="2"/>
+    <path d="M14 46 Q20 40 30 42 L80 44 Q86 47 80 50 L30 52 Q20 54 14 48 Z" fill="#e8c37a"/>
+    <path d="M14 46 L8 36 L16 38 L20 44 Z" fill="#d3a85c"/>
+    <circle cx="56" cy="44" r="4" fill="#2a2238"/>
+    <rect x="82" y="44" width="4" height="6" rx="2" fill="#7a5a2e"/>
+    <ellipse class="prop" cx="87" cy="47" rx="2" ry="13" fill="rgba(255,255,255,.55)"/>
+  </svg>
+  <!-- Réverbère de l'allumeur -->
+  <svg class="fl" data-size="66" viewBox="0 0 100 100">
+    <circle cx="50" cy="26" r="20" fill="#ffd98a" opacity=".25"/>
+    <rect x="47" y="36" width="6" height="50" rx="2" fill="#4a4458"/>
+    <rect x="38" y="84" width="24" height="6" rx="2" fill="#4a4458"/>
+    <path d="M38 36 L62 36 L58 18 L42 18 Z" fill="#ffe3a3" stroke="#4a4458" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M40 18 L50 9 L60 18 Z" fill="#4a4458"/>
+    <circle cx="50" cy="27" r="4" fill="#fff6d8"/>
+  </svg>
+</div>
 <div id="progress"></div>
 <main>
   <div id="gate">
@@ -191,7 +242,7 @@
 </main>
 
 <script>
-const PAYLOAD = {"salt":"smkn5kV6F9688UaA7o8/1Q==","iter":200000,"iv":"U1At/63DggB31rDB","data":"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","slots":[{"iv":"bp9mpmJBLar2xoxZ","data":"VZAQWoV3Cf4X1tUSdtvpDczADq0FcV2xf9IRc+hf77jo/4/UJyosvycCpwItHl/s"},{"iv":"rnVTneRypzJ26uRO","data":"IBX6H42IwwoNMAhjL0SWO7Ho7DO7sAUaIrjJa/Hi7Y2KbqxIyOWGT2grP58bQpFR"},{"iv":"ZBTOLA5Cu71gCIhR","data":"vhwz9V4VMCyUXi4TdXFOF4h8RwWSShiW1VA50XmGxdSbfdOPGmsn1P4kfzQsmo9Y"},{"iv":"xwIi0SOGCijzenrN","data":"fu8bCSEo0+Gm0CM7/jtPQd8QVsYG7sd+oGcw+wjVhvMGuyjlGTiUFHNsqrF6Ng/Y"}]};
+const PAYLOAD = {"salt":"VpByXuwKKPVgAolil9oMZA==","iter":200000,"iv":"5vlPKEQ5F8VDbeBg","data":"3JipxqhKVK+kfJJ9Ao8e+l3yEJOW9MjjUT9qPRSzNnfpqZ3MbPj4N01IK4e8337UdApD8skhOI3tI81PXx++wbMAxpPq7V5JMULsy3kvHwfyI3pxP0cKGmJBEhZx9TJOD82lyJPDdPOyrq7YQn4PLEfds26WtIsES2dofyEuQIYnVczNhMS58GS6bCSYuRCvFykFDSLdz521ofv6RcXa5SVREr9y/l7fOW0T0saabeB2uPQcV8Fiw5GMClwwxxLGlA65po336/BX16SjykRxmuIw0bZHyjRlUhQQmzGx80F0wSLfHKcCtZmyKQC5H0xI8r4b4OywipphVTaEkoktGNVToCiWHeSPQFFJBuSup0/lMSPW7Xw0Csylfq2ys0FhIZR7oavU3gRMGp1Nj57JN1BaxiI7A7vDI4gNuXxfzF/M6iB3V3jobKWeFkyN/wFfaiR2O+kZ0w/ICfL1QqE4ij+Yjx8c9pLGeCTTD39XG5Y6ahyl5vMqTYr/Hy0F1ZgKehHWA8M3e87ZQKZypEUhK2Lskjd7nqszJ5WEJUBIPPZov/5Dd7DUONsEgn5rsq63hIzX3faNIuyLmnvGfGSVz0s1sacIHn31rfiMqwzWL5H5i6T5aRTR5Ym/sPVnB+rbggpfBwIfLYiEQuQTMALP4N9k826XxM2Cn+Qr9lgX9pDeZoB1LfuqgGBGB6UdIMEl5B2FkSbt226d/bTgO0iQNCPGd8Q+fARO9o2Iy4dbE4LSMRnjBNUNawW+NSnP1ErGhKQnS+AbEc1ChG0XwTwb5aaxd/d7rpjEhJ285u1aPmCd8ZK+7WkmrwSQL8+i6oe+zHjponWlmRbzsvFFt7f5G3OwctUf/u5O705aWxLWnD03b/a6W+2Rbc9fwsksTZfPCZGoQM2W7WAQ89ILPSeJ8kf6PvqlcnqBlCOfFklnLD2yx8jafMfKy+mrr7A9WrQRwY6hLdhw7ywLr56fia7YnWJoNAsBwq/Ww8yMmdemC2mg8OJKjiZSx1Ay8w/gbbDmSx/9W05j9RtLXn9ioC/nzDj6DiLJSArzVZDNjqPz1Hqak2cuAH2QtbNB72i3YlRbGnY9YkOgStThT5FYniSlDFNu4jPf87nmTm0vEWhMsmZGIR0gQQAM/e18AiK4elt9zDVfUPr6XzovO9wmGHQNlzHYnu46UNJ2gZfwQVPWX15oNvCrWoAVv0bOYUQUxGlabTVzIbE4KzucXHcSHLzWIxSi2dRd3uvUEDCzZm8wHHKhyN4zjqFtKhFm79q5bBwi4sbt1MvaJc4t1XaWbncqZunq1TRzfP+ZqpVCZf+ijURWY8Z2CtasaWzUrgS17QVmMjDpF0NsgobWDcuDBvkZ94gR4rPW7LIcFtBJ1JNyvOFur76/uFlw5Hfd6LfJ8tW8JuNKuJrrdJB352KLAZqKiCwFyMuaB27mACqg7N3eFSndomcLDUqRtGYT0h/w8SYCxVusf+ev0mzqp5TczvEWgTdJe5cEJkG+y1MO/acvnx39hgHqYDh7D6yVG2oVYgbXX1TPZnCZpB9DMcr+GDHxEoTVZ3nO+uM89aZq5/o8NxOREfug2kbTTKjWuZxj8RPPnXeJX0FCtf+i/rsIdzYjlPHWN2Hbdk+zaDDiNm08OqQJmwYfXGwsHAzfloIOfRkmbYUItvhX/xAN4GAkYxYKqfgJG8jTiPY8vhndTCW3h28yTyZSUIuccbq/Q567Jc3k1B/9AQx6ATpWxM9ldJ0eJh7q6OjTftCM0ZTVkjPfdqDDouWqoG7Z8Bl5c0NnXcdHVHnzlg2PcT6KRs2s2XIxOktYPLeELrdOnt4Jt9wxmTOKcKyg+HGyFGBCkcVqVKqxxgMYzJZ/0GlgLRQ9uBqCZari/cbIv4GyFj9BnHz4Dvv8cw596Zap/qf24Fl9mKBVafjH4bm1c31iNwVsqo78z5PUMdRkqViCiNKifufBqX7bAahVCnAHzOANJUk/SxgiPgmJ50esU4NEVHbE6LVgvI9SRcBv1jab0r6rO8K4oZc84g6G1NeB6HM7BE0yPJ5m7C0dSNGxU6luGFmC4ZkwRJz7lVr7tm3pfrvnA+ouC9a2bAyr3SSlUV7OiXM5wArWZiJ679LLAM/VSwucxwuPa28cI4uft7Z4GyFrREeKztwv/IHRhNsb0NDRY4UUSfBwMULKhvLUU6n9+KZO5KC8gLX82SqpnasDs5PjbYREYA8QPC4IXvVlGP+pjRoxG5pM03UoH6xjE9abL72YCVXKzoXi1K5yJjlC5ft7OUAnZRF0sqHWLWU+E/FpXtS0k7mx4lSvndxl91vvkKskThKOcj6tfsMSrqeRXscFkt1bzz62L+8QWTBlaAa0zR5d68NKpeUXE/vrnV/N62zkKvLiPk3Ezs7yTneAl+5VG4JNy0b1mYwdHOzejtNJkvYOg0JKzYyMwqaB2gVWEWRhOyUJMSGPat1eU9V5NBKyIulL7/GTQn+eeT0uU/ow6o6uw5AvBBNxKFqhqaJg9mgOLctrIMbM0LGNz5nY1P+Owt0veQLWDgwnq3E0bwptl6dbeHONBLt9Ibm7WWal9Dz+vCijl6ricgzpgiG6Ar+0F0DsAxRM5Jg9tsOZDRkmF4HI6V4M/BnIVxk92wpCsRwiGH0TBnjqUGmhHuipkIWwQQFH8WUsgB9edmoRNn7ebPh7/MQo+DH6mFgsngdx+g3FnrawEMCMfFRfgRMdPw9t9IrCx8HjsAidx+0MFbO1DFmZvuYnh79Q9tmQqSBp6+s7PSEEvIivchzCdENLwEFft4IFb+ZmB0/DN1a3UBxcNb/MCJHuwONIGnUW5GHXbSBB206YvVaVO90l0VuF3hjmQZPJQcALr009MlZ0V9qsbGniS6dUcRIK6yVmC6f0ZpphpeCQdWQ3vRcOJMt2R/b/jmvBeojrPr2xLvcLlgTzfNOG1Y7FZlS92BdBmOu1xaSNQWKJnBxo3LhHPrPBZXiPB7vxu4KArhE5EjMQIfeqIHAqJKrhm4PpYXxdKD+1Yo9QgFdpNuBalt0dnc3AwU281PJmhbXIGF4yZ2TBJ8e7uZM9yJqrOs7rVqmiS7gc/Najs/aghyFwJ70WKCCcOEvb1xsRoDDhzPqV4/AlLbZ/EeP6nAeI020HvFgxUUKkJKHDr9BH2LioRuKH93HoTIwhNkYYkvBq9CYvJiMizDk6MCJuetE7MUTRGpUdM5BBraRdW1mZdFu1OxByCdeLbzYtXZ+RDfWb5ednncWQXUJixkYRupE1PC1cbe3v27Cu+lzKq6KC9iWPXEG2mEvOh96hMP7shw93JqmmYcHDkuBIQoqsOO13nYtYtikhj/PBf6oDuyYPEhiRzvl2TPyZFy89p6KvSE6lTm7tGcoR8zRlHV2fqpxkKP+BmlVr9A4p0SirlAblhpMvXLsY0A1cNv8/wOigbK0EdaAWnaXYUSrFyrGJrDJLDDPlcQgV9qmaAnuKWZmVdGevsq2/Ad6JFJtkN02foj+MpJfw/9G0a7LCjjbiXdj/EGTqPXwtAOOFeG3i","slots":[{"iv":"IN4yAtl6wmYoGrpd","data":"gL+pwiBxaoBae/LhxUZFEeaU5CtCKVg1H11YYypk480/OyATTa7fdJEDLaDgjnzR"},{"iv":"WJFhkdGmr3iO9lek","data":"QoM22gUk4e+Vhed0EM8EQfgV4a+fIpeYqITPlzkE5ayEahRiyaVAmkJS0aq1wjn+"},{"iv":"iQC1P3DdHwiia5pN","data":"xseeFWuVrWsW2t9Zsd45HXSlLEjmxASlkmBUngnzIXor4FoHFsXhPdt56SFMGy6H"},{"iv":"KNj0yx9ViO4H23MV","data":"pzx/CpbVx1Jb3AcDCp0vmBH05mSppc6vP21uVxe7FvpUFl3nwcjiX/MNFx8MOvw3"}]};
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= Ciel : étoiles + étoiles filantes ================= */
@@ -233,6 +284,36 @@ const sky = (() => {
   }
   addEventListener('resize', size); size(); requestAnimationFrame(draw);
   return { setOffset: v => offset = v };
+})();
+
+
+/* ================= Personnages en apesanteur ================= */
+(() => {
+  const els = [...document.querySelectorAll('#floaters .fl')];
+  let scroll = 0; addEventListener('scroll', () => scroll = scrollY, {passive:true});
+  const W = () => innerWidth, H = () => innerHeight;
+  const items = els.map((el, i) => {
+    const size = +el.dataset.size * (innerWidth < 500 ? .8 : 1);
+    el.style.width = el.style.height = size + 'px';
+    const ang = Math.random()*6.283, sp = 9 + Math.random()*8;
+    return { el, size, x: Math.random()*W(), y: (i+.5)/els.length*H(), vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp*.6,
+      r: Math.random()*360, vr: (Math.random()<.5?-1:1)*(4+Math.random()*7), bob: Math.random()*6.283, depth: .1 + i%3*.08 };
+  });
+  let last = performance.now();
+  function frame(t){
+    const dt = Math.min((t - last)/1000, .05); last = t;
+    for (const it of items){
+      it.x += it.vx*dt; it.y += it.vy*dt; it.r += it.vr*dt; it.bob += dt*.9;
+      const m = it.size;
+      if (it.x < -m) it.x = W() + m*.5; if (it.x > W() + m) it.x = -m*.5;
+      if (it.y < -m) it.y = H() + m*.5; if (it.y > H() + m) it.y = -m*.5;
+      const py = it.y + Math.sin(it.bob)*8 - (scroll*it.depth) % (H() + m);
+      const yy = py < -m ? py + H() + 2*m : py;
+      it.el.style.transform = `translate(${it.x - m/2}px, ${yy - m/2}px) rotate(${it.r}deg)`;
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 
 /* ================= Coordonnées tapées comme un signal ================= */
