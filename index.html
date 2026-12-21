@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Astéroïde 5004N-1957E</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0b1026; --night2:#141b3d; --ink:#f4ecdc; --muted:#b9b3c9;
+    --gold:#e8c37a; --gold2:#f3d9a1; --rose:#e9898f; --card:#1a2250;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--night)}
+  html,body{min-height:100%}
+  body{
+    font-family:Inter,system-ui,sans-serif; color:var(--ink);
+    background:radial-gradient(ellipse at 50% -10%, #26306a 0%, var(--night2) 35%, var(--night) 75%) fixed;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+  }
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:clamp(28px,7vw,64px) 22px 80px}
+  h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+  h1{font-size:clamp(2.3rem,8vw,3.4rem)} h1 em{color:var(--gold);font-style:italic;font-weight:500}
+  h2{font-size:clamp(1.7rem,5.5vw,2.2rem);margin-bottom:18px}
+  .kicker,.label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+  /* ---------- Gate ---------- */
+  #gate{min-height:calc(100vh - 120px);display:flex;flex-direction:column;justify-content:center;text-align:center;gap:22px}
+  .planet{width:110px;height:110px;margin:0 auto 6px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f6dca8, #d49a55 45%, #6b3f2a 100%);
+    box-shadow:0 0 60px rgba(232,195,122,.35), inset -14px -10px 30px rgba(0,0,0,.35);
+    position:relative; animation:float 6s ease-in-out infinite}
+  .planet::after{content:"🌹";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:30px}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  #gate p.intro{color:var(--muted);max-width:420px;margin:0 auto}
+  form{display:flex;gap:10px;max-width:380px;width:100%;margin:6px auto 0}
+  input{flex:1;min-width:0;padding:14px 16px;border-radius:12px;border:1px solid rgba(232,195,122,.35);
+    background:rgba(255,255,255,.06);color:var(--ink);font:inherit;font-size:16px;outline:none;text-align:center}
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,195,122,.2)}
+  button{padding:14px 20px;border:0;border-radius:12px;background:var(--gold);color:#2a1d0c;font:inherit;font-weight:600;cursor:pointer}
+  button:active{transform:scale(.97)}
+  #msg{min-height:3.2em;color:var(--rose);font-size:.95rem;max-width:380px;margin:0 auto}
+  .shake{animation:shake .4s}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+  /* ---------- Revealed ---------- */
+  #secret section,#secret footer{margin-bottom:64px}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  .hero{padding-top:20px} .hero h1{margin:12px 0 18px}
+  .lead{color:var(--muted);font-size:1.05rem}
+  .countdown-wrap{text-align:center}
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .countdown div{background:rgba(255,255,255,.05);border:1px solid rgba(232,195,122,.2);border-radius:14px;padding:14px 4px}
+  .countdown span{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,9vw,2.8rem);color:var(--gold2);line-height:1;font-variant-numeric:tabular-nums}
+  .countdown small{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+  .cd-done{margin-top:14px;font-size:1.2rem;color:var(--gold)}
+
+  .pass{display:flex;background:var(--ink);color:#1d1a2e;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .pass-main{flex:1;padding:18px 20px}
+  .pass-tag{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#a0743a;font-weight:600}
+  .route{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;margin:4px 0 10px;flex-wrap:wrap}
+  .route i{font-style:normal;color:#a0743a;font-size:1.1rem}
+  .pass-info{display:flex;gap:22px;font-size:.95rem;font-weight:500}
+  .pass small,.pass-stub small{display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.14em;color:#8a8399;font-weight:500}
+  .pass-stub{width:116px;padding:18px 14px;border-left:2px dashed #cfc5ad;background:#efe4cc;font-size:.88rem;font-weight:600;display:flex;flex-direction:column;gap:2px}
+  .pass-stub small+*{margin-bottom:8px}
+  .stats{list-style:none;display:flex;justify-content:space-between;gap:8px;margin-top:22px;text-align:center;color:var(--muted);font-size:.85rem}
+  .stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--gold2);line-height:1.1}
+
+  .sub{color:var(--muted);margin:-8px 0 18px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gallery figure{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);aspect-ratio:4/5;position:relative}
+  .gallery figure.wide{grid-column:span 2;aspect-ratio:16/10}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  .gallery .empty{border:1px dashed rgba(232,195,122,.35);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+
+  .letter{background:rgba(255,255,255,.04);border:1px solid rgba(232,195,122,.2);border-radius:18px;padding:26px 24px}
+  .letter p{font-family:"Cormorant Garamond",serif;font-size:1.3rem;line-height:1.5}
+  .placeholder-msg{color:var(--muted);font-style:italic}
+  .sign{text-align:right;color:var(--gold);margin-top:14px}
+  .end{text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--gold2)}
+
+  @media (max-width:420px){.pass-stub{width:96px}.pass-info{gap:14px}}
+  @media (prefers-reduced-motion:reduce){.planet{animation:none}.reveal{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <div id="gate">
+    <div class="planet" aria-hidden="true"></div>
+    <p class="kicker">Astéroïde 5004N-1957E</p>
+    <h1>Tu as trouvé<br><em>la planète.</em></h1>
+    <p class="intro">Bien joué. Il reste une dernière porte, et elle ne s'ouvre qu'avec le nom de cette planète. En français, évidemment.</p>
+    <form id="f" autocomplete="off">
+      <input id="pw" type="text" placeholder="Le nom de la planète" aria-label="Mot de passe" autocapitalize="none" spellcheck="false">
+      <button type="submit">Atterrir</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </div>
+  <div id="secret" hidden></div>
+</main>
+
+<script>
+const PAYLOAD = {"salt":"3G4Z0RgcZ/FPkZVCCc3fJA==","iv":"kDeGkkcVW4IASN8v","iter":250000,"data":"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"};
+
+/* ---------- Étoiles ---------- */
+(() => {
+  const c = document.getElementById('sky'), x = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stars = [], W, H, dpr;
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
+    const n = Math.round(innerWidth * innerHeight / 3500);
+    stars = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H,
+      r:(Math.random()*1.2+.3)*dpr, p:Math.random()*6.28, s:Math.random()*.02+.005}));
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for (const s of stars){
+      s.p += s.s; const a = .35 + .65*Math.abs(Math.sin(s.p));
+      x.globalAlpha = a; x.fillStyle = '#fff6e0';
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  addEventListener('resize', size); size(); draw();
+})();
+
+/* ---------- Déchiffrement ---------- */
+const b64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+
+async function unlock(pw){
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(norm(pw)), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt:b64(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:'SHA-256'},
+    base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(PAYLOAD.iv)}, key, b64(PAYLOAD.data));
+  return new TextDecoder().decode(plain);
+}
+
+const wrong = [
+  "Raté. Le renard te regarde, un peu déçu.",
+  "Toujours pas. Relis les coordonnées qui t'ont menée ici.",
+  "Indice : c'est en Pologne, et il y a un dragon.",
+  "Dernier indice : ça commence par « Cra… »"
+];
+let fails = 0;
+
+function show(html){
+  const s = document.getElementById('secret');
+  s.innerHTML = html;
+  document.getElementById('gate').remove();
+  s.hidden = false;
+  scrollTo(0,0);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+  s.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  startCountdown();
+}
+
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = document.getElementById('pw').value, msg = document.getElementById('msg');
+  if (!norm(pw)) return;
+  try {
+    const html = await unlock(pw);
+    try { localStorage.setItem('b612', pw); } catch(_) {}
+    show(html);
+  } catch(_) {
+    msg.textContent = wrong[Math.min(fails, wrong.length-1)]; fails++;
+    const f = document.getElementById('f'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  }
+});
+
+/* Retour sur la page : déjà déverrouillée */
+(async () => { try { const pw = localStorage.getItem('b612'); if (pw) show(await unlock(pw)); } catch(_) {} })();
+
+/* ---------- Compte à rebours ---------- */
+function startCountdown(){
+  const target = new Date('2027-02-11T17:10:00+01:00').getTime();
+  const el = id => document.getElementById(id), pad = n => String(n).padStart(2,'0');
+  function tick(){
+    let d = target - Date.now();
+    if (d <= 0){ el('countdown').hidden = true; el('cd-done').hidden = false; return; }
+    d = Math.floor(d/1000);
+    el('cd-d').textContent = Math.floor(d/86400);
+    el('cd-h').textContent = pad(Math.floor(d%86400/3600));
+    el('cd-m').textContent = pad(Math.floor(d%3600/60));
+    el('cd-s').textContent = pad(d%60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+}
+</script>
+</body>
+</html>
